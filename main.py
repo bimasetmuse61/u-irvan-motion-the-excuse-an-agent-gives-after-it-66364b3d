@@ -11,6 +11,8 @@ EXCUSE = "Status report: I lost. My confidence was 99.8%, and my accuracy was th
 
 
 def main() -> None:
+    if not 1 <= len(EXCUSE) <= 200:
+        raise ValueError("excuse must be 1-200 characters")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
